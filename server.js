@@ -75,6 +75,8 @@ const MIME = {
     ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml",
     ".mp4": "video/mp4", ".ico": "image/x-icon", ".webp": "image/webp",
 };
+/* Website files live in public/ (Vercel serves that folder from its CDN; locally this server does). */
+const PUBLIC_DIR = path.join(__dirname, "public");
 const PRIVATE = new Set(["server.js", "package.json", "package-lock.json", "readme.md"]);
 
 /* ---- naive per-IP rate limit ---- */
@@ -195,9 +197,9 @@ function serveStatic(req, res) {
         return res.end("Bad request");
     }
     if (p === "/") p = "/index.html";
-    const file = path.normalize(path.join(__dirname, p));
+    const file = path.normalize(path.join(PUBLIC_DIR, p));
     const base = path.basename(file).toLowerCase();
-    if (!file.startsWith(__dirname + path.sep) || base.startsWith(".") || PRIVATE.has(base) || !MIME[path.extname(file).toLowerCase()]) {
+    if (!file.startsWith(PUBLIC_DIR + path.sep) || base.startsWith(".") || PRIVATE.has(base) || !MIME[path.extname(file).toLowerCase()]) {
         res.writeHead(404);
         return res.end("Not found");
     }
