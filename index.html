@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>NiyoGuard | Smart Pest Monitoring for Coconut Farms</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="NiyoGuard is a solar-powered IoT device that helps coconut farmers monitor and manage Coconut Rhinoceros Beetle threats with UV-A light bait, an electric grid, ultrasonic deterrence, Bluetooth and 4G SMS alerts." />
+    <meta name="theme-color" content="#f6faef" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preload" as="image" href="niyoguard-video-poster.jpg" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Icon sprite (line icons used across the page) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+        <symbol id="i-uv" viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V16h6v-.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/><path d="m12.8 6.5-2 3.2h2.6l-2 3.3"/></symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+        <symbol id="i-wave" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.6 5.4a9.4 9.4 0 0 1 0 13.2"/></symbol>
+        <symbol id="i-bt" viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></symbol>
+        <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 14.5a2 2 0 0 1-2 2H8l-5 4.5V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+        <symbol id="i-ai" viewBox="0 0 24 24"><path d="M11 3.5l1.8 4.7 4.7 1.8-4.7 1.8L11 16.5l-1.8-4.7L4.5 10l4.7-1.8z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+        <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19 13 11"/></symbol>
+        <symbol id="i-bug" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="5" ry="6.5"/><path d="M12 7.5V20.5M9 5.5 7.5 3M15 5.5l1.5-2.5M7 11H3.5M20.5 11H17M7 16H4M20 16h-3"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+        <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 22c0-5 .5-9 1.5-12"/><path d="M13.5 10C11 6 6.5 5.5 3.5 7c3 .3 5.5 1.5 7 3.5M13.5 10c1-4 5-6.5 8-6-2.5 1-4.5 3-5.5 5.5M13.5 10c3-.5 6 1 7.5 4-2.5-1.3-5-1.7-7.5-1.5"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    </svg>
+
+    <div id="cur" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header id="top">
+        <div class="wrap">
+            <nav aria-label="Main">
+                <a class="brand" href="#home">
+                    <img class="logo-img" src="NiyoGuardlogo-icon.png" alt="NiyoGuard" width="44" height="44" />
+                    <span><b>NiyoGuard</b><small>Smart Protection for Coconut Farms.</small></span>
+                </a>
+                <ul class="links" id="links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how">How It Works</a></li>
+                    <li><a href="#product">Product</a></li>
+                </ul>
+                <div class="acts">
+                    <a id="gsn" class="btn pri sm" href="#order">Order Now<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                    <button type="button" class="menu-t" id="menuT" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ===== Hero ===== -->
+        <section class="hero" id="home">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="wrap hgrid">
+                <div class="hero-copy">
+                    <span class="pill">Niyog Bantayan, Uma Ampingan.</span>
+                    <h1>
+                        <span class="ln"><span>Protecting Coconut Farms</span></span><span class="ln"><span>Through <em class="hl">Smart Pest Monitoring.</em></span></span>
+                    </h1>
+                    <p class="lead">
+                        NiyoGuard combines monitoring technology, pest management mechanisms, and farmer notifications to help coconut farmers monitor and manage Coconut Rhinoceros Beetle threats, all running on solar power.
+                    </p>
+                    <div class="ctas">
+                        <a class="btn pri" href="#product">Explore NiyoGuard<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                        <a class="btn sec" href="#how">How It Works</a>
+                    </div>
+                    <ul class="ticks">
+                        <li><span class="ck">✓</span>Solar-Powered Operation</li>
+                        <li><span class="ck">✓</span>UV-A Bait and Electric Beetle Kill Grid</li>
+                        <li><span class="ck">✓</span>Ultrasonic Leaf-Pest Deterrence</li>
+                        <li><span class="ck">✓</span>Bluetooth and 4G SMS Alerts</li>
+                    </ul>
+                </div>
+                <div class="show rv">
+                    <div class="vid">
+                        <video id="heroVid" src="niyoguard-video.mp4" poster="niyoguard-video-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="NiyoGuard device mounted on a coconut tree"></video>
+                        <button type="button" class="vc" data-open="parts">View components</button>
+                    </div>
+                    <div class="info">
+                        <h3>NiyoGuard IoT Device</h3>
+                        <p>Smart Coconut Farm Protection</p>
+                        <div class="live">Designed for sustainable farm protection</div>
+                        <div class="chips">
+                            <span>Solar Powered</span><span>UV-A Bait + Kill Grid</span><span>Ultrasonic Technology</span><span>Smart Alerts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a class="scroll-cue" href="#problem" aria-label="Scroll to the next section"><i></i></a>
+        </section>
+
+        <section class="strip">
+            <div class="wrap sgrid">
+                <div>
+                    <span class="ic"><svg class="ico"><use href="#i-sun" /></svg></span><b>Sustainable Technology</b>
+                    <p>Technology designed with renewable energy in mind.</p>
+                </div>
+                <div>
+                    <span class="ic"><svg class="ico"><use href="#i-eye" /></svg></span><b>Intelligent Pest Management</b>
+                    <p>An IoT-based approach to addressing Coconut Rhinoceros Beetle infestations.</p>
+                </div>
+                <div>
+                    <span class="ic"><svg class="ico"><use href="#i-tree" /></svg></span><b>Designed for Coconut Farmers</b>
+                    <p>Developed with coconut farming challenges in mind.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Agricultural problem + our solution ===== -->
+        <section id="problem" class="problem">
+            <div class="wrap">
+                <div class="pr-grid">
+                    <div class="rv">
+                        <span class="eyebrow">THE PROBLEM</span>
+                        <h2>A Small Beetle. <span class="grad">A Big Threat</span> to Coconut Palms.</h2>
+                        <p class="sub-lead">
+                            The Coconut Rhinoceros Beetle (<i>Oryctes rhinoceros</i>) is a serious pest of coconut palms across Southeast Asia, including the Philippines. Adult beetles bore into the crown of the palm to feed, and repeated attacks can weaken or even kill the tree.
+                        </p>
+                    </div>
+                    <div class="pr-cards">
+                        <article class="pr-card rv">
+                            <span class="pr-ic"><svg class="ico"><use href="#i-bug" /></svg></span>
+                            <div>
+                                <h3>Crown damage</h3>
+                                <p>Adults bore into the crown to feed on sap, leaving V-shaped cuts in the fronds. If the growing point is damaged, the palm can die.</p>
+                            </div>
+                        </article>
+                        <article class="pr-card rv">
+                            <span class="pr-ic"><svg class="ico"><use href="#i-leaf" /></svg></span>
+                            <div>
+                                <h3>Hidden breeding sites</h3>
+                                <p>Larvae grow in rotting material such as dead palms, fallen logs, stumps and compost, so populations can build up close to the farm.</p>
+                            </div>
+                        </article>
+                        <article class="pr-card rv">
+                            <span class="pr-ic"><svg class="ico"><use href="#i-search" /></svg></span>
+                            <div>
+                                <h3>Hard to watch every tree</h3>
+                                <p>Coconut palms are tall and farms are wide. Checking every crown by hand regularly takes a lot of time and effort.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="solution rv">
+                    <div class="sol-copy">
+                        <span class="eyebrow">OUR SOLUTION</span>
+                        <h3>One solar-powered device that lures, deters, and keeps you informed.</h3>
+                        <p>NiyoGuard brings several pest management layers together in a single unit mounted on the palm. It is designed to work alongside good farm sanitation, which remains the most important step against beetle breeding sites.</p>
+                    </div>
+                    <ol class="sol-steps">
+                        <li><b>01</b><span>Lure &amp; Detect</span><small>UV-A light attracts beetles; IR sensors spot movement.</small></li>
+                        <li><b>02</b><span>Eliminate &amp; Deter</span><small>An electric grid for beetles; ultrasound for leaf pests.</small></li>
+                        <li><b>03</b><span>Alert</span><small>Bluetooth nearby and 4G SMS when there is signal.</small></li>
+                    </ol>
+                    <a class="btn pri" href="#how">See How It Works<svg class="ico sm"><use href="#i-arrow" /></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="reveal" class="rvl" aria-label="From idea to protection">
+            <div class="stk">
+                <div class="rl base">
+                    <div class="svgw"></div>
+                    <div class="rtx">
+                        <span class="eyebrow">THE IDEA</span>
+                        <h2>Imagine a Safer Farm</h2>
+                    </div>
+                    <div class="chev" aria-hidden="true">⌄</div>
+                </div>
+                <div class="rl top" id="rtop">
+                    <div class="svgw"></div>
+                    <div class="rtx">
+                        <span class="eyebrow">THE PROTECTION</span>
+                        <h2>Build the <span class="grad">Protection</span></h2>
+                    </div>
+                    <div class="rsteps" id="rsteps">
+                        <button type="button" class="rmin" id="rmin" aria-expanded="true" aria-label="Minimize the steps"><span class="rcur" id="rcur" aria-hidden="true">01 · Lure &amp; Detect</span><i aria-hidden="true"></i></button>
+                        <div class="rbar"><i id="rfill"></i></div>
+                        <ol>
+                            <li><b>01</b><span>Lure &amp; Detect</span><small>UV-A light attracts beetles. IR sensors spot them.</small></li>
+                            <li><b>02</b><span>Eliminate &amp; Deter</span><small>A high-voltage grid kills beetles. Ultrasound repels pests.</small></li>
+                            <li><b>03</b><span>Alert</span><small>Bluetooth and 4G SMS keep you informed.</small></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tick" aria-label="Highlights">
+            <div class="wrap">
+                <p class="tk-h">
+                    <span class="pill">NiyoGuard</span>Technology built around the coconut farm
+                </p>
+            </div>
+            <div class="mq">
+                <div class="mt" id="mt" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- ===== About ===== -->
+        <section id="about" class="about">
+            <i class="orb"></i>
+            <div class="wrap agrid">
+                <div class="rv">
+                    <span class="eyebrow">ABOUT NIYOGUARD</span>
+                    <h2>
+                        Technology That <span class="grad">Protects</span> What Matters.
+                    </h2>
+                    <p>
+                        NiyoGuard is an agricultural technology focused on helping coconut farmers address Coconut Rhinoceros Beetle infestations through practical, innovative, and sustainable IoT solutions.
+                    </p>
+                    <p>
+                        Our first product, the NiyoGuard IoT Device, brings this to the farm: it lures Coconut Rhinoceros Beetles with a 365 nm UV-A LED, kills them with a 12V DC high-voltage electric grid, discourages worms and other leaf-eating pests with ultrasonic emitters, and keeps farmers informed, all on solar power.
+                    </p>
+                    <div class="mv">
+                        <div class="card">
+                            <h3>Mission</h3>
+                            <p>To help coconut farmers reduce Coconut Rhinoceros Beetle infestations and protect their palms through practical, sustainable IoT technology.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Vision</h3>
+                            <p>Coconut farms that are protected, productive, and managed with smart, sustainable technology.</p>
+                        </div>
+                        <div class="card" style="grid-column: 1/-1">
+                            <h3>Goals and Objectives</h3>
+                            <p>To deliver a reliable, solar-powered beetle trap and leaf-pest deterrent that is easy to set up, works on the farm without grid power, and keeps farmers informed through Bluetooth and 4G SMS alerts.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="visual vv rv">
+                    <video id="aboutVid" src="niyoguard-3d-360.mp4" poster="niyoguard-3d-360-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="360 degree view of the NiyoGuard IoT device"></video>
+                    <span class="vv-tag">360° device view</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Product features (concise overview) ===== -->
+        <section id="features" class="features">
+            <div class="wrap">
+                <div class="head center rv">
+                    <span class="eyebrow">PRODUCT FEATURES</span>
+                    <h2>
+                        Smart Technology. <span class="grad">Smarter Protection.</span>
+                    </h2>
+                    <p>Seven capabilities in one farm device. Each one is explained step by step in <a class="tlink" href="#how">How It Works</a>.</p>
+                </div>
+                <div class="fgrid">
+                    <article class="fcard rv">
+                        <span class="fc-ic"><svg class="ico"><use href="#i-sun" /></svg></span>
+                        <h3>Solar-Powered Operation</h3>
+                        <p>Sunlight and a rechargeable battery power the device, with no grid connection needed in the field.</p>
+                    </article>
+                    <article class="fcard rv">
+                        <span class="fc-ic uv"><svg class="ico"><use href="#i-uv" /></svg></span>
+                        <h3>UV Light Pest Attraction</h3>
+                        <p>A 365 nm UV-A LED is intended to lure Coconut Rhinoceros Beetles toward an electric grid at night.</p>
+                    </article>
+                    <article class="fcard rv">
+                        <span class="fc-ic"><svg class="ico"><use href="#i-cpu" /></svg></span>
+                        <h3>Automatic Monitoring</h3>
+                        <p>IR sensors and an ESP32-S3 controller detect and log potential beetle activity near the palm.</p>
+                    </article>
+                    <article class="fcard rv">
+                        <span class="fc-ic"><svg class="ico"><use href="#i-wave" /></svg></span>
+                        <h3>Ultrasonic Deterrence</h3>
+                        <p>Ultrasonic emitters are intended to discourage worms and other pests that eat coconut leaves.</p>
+                    </article>
+                    <article class="fcard rv">
+                        <span class="fc-ic bt"><svg class="ico"><use href="#i-bt" /></svg></span>
+                        <h3>Offline Bluetooth Connectivity</h3>
+                        <p>Check battery status and activity history on a nearby phone, with no internet needed.</p>
+                    </article>
+                    <article class="fcard rv">
+                        <span class="fc-ic"><svg class="ico"><use href="#i-sms" /></svg></span>
+                        <h3>4G SMS Notifications</h3>
+                        <p>An Air780E 4G module sends SMS activity alerts when cellular service is available.</p>
+                    </article>
+                    <article class="fcard rv">
+                        <span class="fc-ic"><svg class="ico"><use href="#i-ai" /></svg></span>
+                        <h3>AI-Assisted Monitoring <span class="tag plan">Planned</span></h3>
+                        <p>AI-assisted analysis of pest activity is in development and is not yet part of the device.</p>
+                    </article>
+                    <a class="fcard fcta rv" href="#how">
+                        <span class="fc-ic"><svg class="ico"><use href="#i-layers" /></svg></span>
+                        <h3>See how it all works together</h3>
+                        <span class="fcta-go">How It Works<svg class="ico sm"><use href="#i-arrow" /></svg></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== How It Works: six-step system ===== -->
+        <section class="how" id="how" style="background: var(--bg)">
+            <div class="wrap">
+                <div class="head rv">
+                    <span class="eyebrow">HOW IT WORKS</span>
+                    <h2>
+                        Simple Technology. <span class="grad">Practical</span> Farm Protection.
+                    </h2>
+                    <p>Six parts work together, from sunlight to a text message on your phone. Hover or tap a panel to see how each one helps monitor and manage coconut beetle activity.</p>
+                </div>
+                <div class="gal rv">
+                    <article class="pn on" tabindex="0">
+                        <span class="pnum">01</span>
+                        <div class="sc" aria-hidden="true">
+                            <div class="o"><i class="gr"></i><i class="sun">☀</i><i class="arw">↓</i><i class="bat"></i><i class="ant"></i><i class="pole"></i><i class="spn"></i><i class="box">NiyoGuard</i><i class="emt" style="left:38px"></i><i class="emt" style="left:104px"></i></div>
+                        </div>
+                        <div class="pb">
+                            <h3>Solar Power</h3>
+                            <p>Solar panels collect sunlight and charge the system battery, which powers the monitoring device day and night.</p>
+                            <ul class="pkl">
+                                <li>Solar panel collects sunlight</li>
+                                <li>Solar energy charges the battery</li>
+                                <li>Battery powers the monitoring device</li>
+                                <li>Energy-efficient operation on the farm</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="pn" tabindex="0">
+                        <span class="pnum">02</span>
+                        <div class="sc" aria-hidden="true">
+                            <div class="o"><i class="uvg"></i><i class="gd sm"></i><i class="uvb sm">UV</i><i class="bolt">⚡</i><i class="btl" style="left:50px;top:96px;transform:translateZ(40px) scale(.75)"><i class="bd2"></i><i class="hd"></i><i class="hn"></i><i class="ey"></i></i></div>
+                        </div>
+                        <div class="pb">
+                            <h3>UV Light + Electric Grid</h3>
+                            <p>A 365 nm UV-A light attracts beetles at night, and a 12V DC high-voltage electric grid provides the elimination mechanism.</p>
+                            <ul class="pkl">
+                                <li>UV light attracts target pests</li>
+                                <li>Electric grid eliminates beetles that fly in</li>
+                                <li>Aims to reduce beetle presence near the palm</li>
+                                <li>An added layer, best with farm sanitation</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="pn" tabindex="0">
+                        <span class="pnum">03</span>
+                        <div class="sc" aria-hidden="true">
+                            <div class="o"><i class="pcb"><i class="pin" style="left:6px"></i><i class="pin" style="right:6px"></i><i class="mod">ESP32-S3</i><i class="usb" style="left:35px"></i></i><i class="led-st"></i><i class="ring"></i></div>
+                        </div>
+                        <div class="pb">
+                            <h3>Automatic Response</h3>
+                            <p>The ESP32-S3 processes detections from the IR sensor, records events, and manages the automatic responses of the device.</p>
+                            <ul class="pkl">
+                                <li>Processes detection information</li>
+                                <li>Handles monitoring operations</li>
+                                <li>Records pest detection events</li>
+                                <li>Responds based on configured conditions</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="pn" tabindex="0">
+                        <span class="pnum">04</span>
+                        <div class="sc" aria-hidden="true">
+                            <div class="o"><i class="wav" style="left:21px"></i><i class="wav" style="left:99px"></i><i class="em" style="left:14px"></i><i class="em" style="left:92px"></i><i class="cb" style="left:37px"></i><i class="cb" style="left:115px"></i></div>
+                        </div>
+                        <div class="pb">
+                            <h3>Ultrasonic Deterrence</h3>
+                            <p>Ultrasonic emitters produce signals intended to discourage worms and other pests that eat coconut leaves.</p>
+                            <ul class="pkl">
+                                <li>Activates the ultrasonic emitters</li>
+                                <li>Signals intended to discourage pests</li>
+                                <li>Adds another pest management layer</li>
+                                <li>Works alongside the other components</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="pn" tabindex="0">
+                        <span class="pnum">05</span>
+                        <div class="sc" aria-hidden="true">
+                            <div class="o"><i class="phn"><i class="ttl">NiyoGuard</i><i class="rw">Connected</i><i class="rw">Battery 78%</i><i class="rw">Activity</i></i><i class="btb">B</i></div>
+                        </div>
+                        <div class="pb">
+                            <h3>Bluetooth Offline App</h3>
+                            <p>A nearby phone connects by Bluetooth to check the device, even without an internet connection.</p>
+                            <ul class="pkl">
+                                <li>Connects to nearby smartphones</li>
+                                <li>Shows device connection status</li>
+                                <li>Shows battery information</li>
+                                <li>Synchronized activity history, offline</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="pn" tabindex="0">
+                        <span class="pnum">06</span>
+                        <div class="sc" aria-hidden="true">
+                            <div class="o"><i class="phn"><i class="ttl">NiyoGuard Alert:</i><i class="rw">Potential Beetle Activity Detected</i></i><i class="g4t">4G</i><i class="ait">AI</i></div>
+                        </div>
+                        <div class="pb">
+                            <h3>4G SMS Alert &amp; AI</h3>
+                            <p>When cellular service is available, the Air780E 4G module sends SMS alerts about detected pest activity.</p>
+                            <ul class="pkl">
+                                <li>Uses 4G when there is cellular signal</li>
+                                <li>SMS notifications about pest activity</li>
+                                <li>Keeps farmers informed of device events</li>
+                                <li>AI-assisted monitoring is in development</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Product showcase ===== -->
+        <section id="product" class="product">
+            <div class="wrap">
+                <div class="head rv">
+                    <span class="eyebrow">THE PRODUCT</span>
+                    <h2>The NiyoGuard <span class="grad">IoT Device</span></h2>
+                    <p>A weatherproof, solar-powered unit that mounts on the coconut trunk. Select a numbered point to see what each part does.</p>
+                </div>
+                <div class="pshow">
+                    <div class="pstage rv">
+                        <figure class="pview" id="pview">
+                            <img id="pvImg" src="NiyoGuarddevice.jpg" alt="NiyoGuard IoT Device with solar panel, antenna, enclosure, ultrasonic emitters and IR sensor" width="1137" height="832" loading="lazy" decoding="async" />
+                            <video id="pvVid" muted loop playsinline preload="none" hidden aria-label="NiyoGuard device video"></video>
+                            <div class="hots" id="hots">
+                                <button type="button" class="hs" style="--x:49%;--y:20%" data-part="0" aria-label="Solar panel">1</button>
+                                <button type="button" class="hs" style="--x:67%;--y:14%" data-part="1" aria-label="LTE antenna">2</button>
+                                <button type="button" class="hs" style="--x:49%;--y:43%" data-part="2" aria-label="Weatherproof enclosure">3</button>
+                                <button type="button" class="hs" style="--x:33%;--y:56%" data-part="3" aria-label="Ultrasonic emitter, left">4</button>
+                                <button type="button" class="hs" style="--x:67%;--y:55%" data-part="3" aria-label="Ultrasonic emitter, right">4</button>
+                                <button type="button" class="hs" style="--x:49%;--y:76%" data-part="4" aria-label="IR sensor">5</button>
+                            </div>
+                        </figure>
+                        <div class="pthumbs" role="tablist" aria-label="Product views">
+                            <button type="button" role="tab" class="pth on" aria-selected="true" data-kind="img" data-src="NiyoGuarddevice.jpg"><img src="NiyoGuarddevice.jpg" alt="" loading="lazy" decoding="async" width="96" height="70" /><span>Components</span></button>
+                            <button type="button" role="tab" class="pth" aria-selected="false" data-kind="vid" data-src="niyoguard-video.mp4" data-poster="niyoguard-video-poster.jpg"><img src="niyoguard-video-poster.jpg" alt="" loading="lazy" decoding="async" width="96" height="54" /><span>On the palm</span></button>
+                            <button type="button" role="tab" class="pth" aria-selected="false" data-kind="vid" data-src="niyoguard-3d-360.mp4" data-poster="niyoguard-3d-360-poster.jpg"><img src="niyoguard-3d-360-poster.jpg" alt="" loading="lazy" decoding="async" width="96" height="54" /><span>360° view</span></button>
+                        </div>
+                    </div>
+                    <div class="pinfo rv">
+                        <ol class="plist" id="plist">
+                            <li data-part="0"><b>1</b>
+                                <div>
+                                    <h3>Solar panel</h3>
+                                    <p>Monocrystalline panel that charges the LiFePO₄ battery pack through an MPPT charge controller.</p>
+                                </div>
+                            </li>
+                            <li data-part="1"><b>2</b>
+                                <div>
+                                    <h3>LTE antenna</h3>
+                                    <p>Connects the Air780E 4G module so SMS alerts can be sent where there is cellular signal.</p>
+                                </div>
+                            </li>
+                            <li data-part="2"><b>3</b>
+                                <div>
+                                    <h3>IP65 weatherproof enclosure</h3>
+                                    <p>Houses the ESP32-S3 controller, 4G module, battery, BMS and power electronics.</p>
+                                </div>
+                            </li>
+                            <li data-part="3"><b>4</b>
+                                <div>
+                                    <h3>Ultrasonic emitters</h3>
+                                    <p>Mounted on both sides to discourage worms and other leaf-eating pests.</p>
+                                </div>
+                            </li>
+                            <li data-part="4"><b>5</b>
+                                <div>
+                                    <h3>IR break-beam sensor</h3>
+                                    <p>Detects potential beetle movement along a monitored pathway for the controller to log.</p>
+                                </div>
+                            </li>
+                        </ol>
+                        <p class="pextra">Also part of the design: a <b>365 nm UV-A LED</b> beetle bait and a <b>12V DC high-voltage electric grid</b> module.</p>
+                        <div class="pbtns">
+                            <button type="button" class="btn pri" data-open="parts">View all components</button>
+                            <button type="button" class="btn sec" data-open="specs">Technical specifications</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Benefits ===== -->
+        <section id="benefits" class="benefits">
+            <div class="wrap">
+                <div class="head center rv">
+                    <span class="eyebrow">BENEFITS FOR FARMERS</span>
+                    <h2>Designed to Make <span class="grad">Farm Protection</span> Easier.</h2>
+                </div>
+                <div class="bgrid">
+                    <article class="bcard rv"><span class="b-ic"><svg class="ico"><use href="#i-eye" /></svg></span>
+                        <h3>Improved pest monitoring</h3>
+                        <p>Activity near the palm is detected and logged, giving you a record instead of guesswork.</p>
+                    </article>
+                    <article class="bcard rv"><span class="b-ic"><svg class="ico"><use href="#i-bell" /></svg></span>
+                        <h3>Timely notifications</h3>
+                        <p>SMS alerts can reach you when you are away from the farm and there is cellular signal.</p>
+                    </article>
+                    <article class="bcard rv"><span class="b-ic"><svg class="ico"><use href="#i-clock" /></svg></span>
+                        <h3>Less constant checking</h3>
+                        <p>Helps reduce dependence on continuous manual monitoring of tall palms.</p>
+                    </article>
+                    <article class="bcard rv"><span class="b-ic"><svg class="ico"><use href="#i-phone" /></svg></span>
+                        <h3>Device info at hand</h3>
+                        <p>Battery level and activity history on your phone through Bluetooth, even offline.</p>
+                    </article>
+                    <article class="bcard rv"><span class="b-ic"><svg class="ico"><use href="#i-layers" /></svg></span>
+                        <h3>Extra pest management layers</h3>
+                        <p>UV-A bait, an electric grid and ultrasonic deterrence work together in one unit.</p>
+                    </article>
+                    <article class="bcard rv"><span class="b-ic"><svg class="ico"><use href="#i-sun" /></svg></span>
+                        <h3>Runs off-grid</h3>
+                        <p>Solar power means no electrical wiring is needed out in the farm.</p>
+                    </article>
+                </div>
+                <p class="disclaim rv">These are the intended benefits of the NiyoGuard design, not measured field results. Outcomes depend on farm conditions. For best results, combine the device with sanitation of beetle breeding sites, and contact the Philippine Coconut Authority (PCA) or your local agriculture office about outbreaks.</p>
+            </div>
+        </section>
+
+        <!-- ===== Order (existing) ===== -->
+        <section id="order">
+            <div class="wrap">
+                <div class="head center rv">
+                    <span class="eyebrow">ORDER</span>
+                    <h2>Place Your Order</h2>
+                    <p>Fill in your details and we will prepare your NiyoGuard order.</p>
+                </div>
+                <div class="oc rv">
+                    <div class="op">
+                        <div class="opic"><img src="NiyoGuarddevice.jpg" alt="NiyoGuard IoT Device" loading="lazy" decoding="async" width="1137" height="832" /><button type="button" class="vc" data-open="parts">View components</button></div>
+                        <h3>NiyoGuard IoT Device</h3>
+                        <p class="oprice"><b id="up">₱7,500</b> <small>per unit</small></p>
+                        <p class="olab">FEATURES</p>
+                        <ul class="olist">
+                            <li>IR Coconut Rhinoceros Beetle detection</li>
+                            <li>365 nm UV-A LED (1W) bait</li>
+                            <li>12V DC high-voltage electric kill grid</li>
+                            <li>Ultrasonic deterrence for worms and other leaf-eating pests</li>
+                            <li>Solar power with rechargeable battery</li>
+                            <li>Bluetooth app and 4G SMS alerts</li>
+                        </ul>
+                    </div>
+                    <form class="of" id="of" novalidate>
+                        <div class="orow">
+                            <label>Full Name<input name="name" autocomplete="name" placeholder="Juan Dela Cruz" maxlength="120" /><small class="ferr"></small></label>
+                            <label>Email Address<em class="opt"></em><input name="email" type="email" autocomplete="email" placeholder="you@email.com" maxlength="160" /><small class="ferr"></small></label>
+                        </div>
+                        <label>Delivery Address<textarea name="address" rows="3" autocomplete="street-address" placeholder="Complete delivery address" maxlength="500"></textarea><small class="ferr"></small></label>
+                        <div class="oq">
+                            <span>Quantity</span>
+                            <div class="qty">
+                                <button type="button" id="qm" aria-label="Decrease quantity">−</button><input id="qv" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Quantity" /><button type="button" id="qp" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                        <label>Notes (Optional)<textarea name="notes" rows="2" placeholder="Any special instructions" maxlength="500"></textarea></label>
+                        <div class="osum"><span id="sl">NiyoGuard × 1</span><span>Total: <b id="st">₱7,500</b></span></div>
+                        <div class="omth" role="radiogroup" aria-label="Send order by">
+                            <label><input type="radio" name="method" value="email" checked /><span>Email</span></label>
+                            <label><input type="radio" name="method" value="sms" /><span>Number</span></label>
+                        </div>
+                        <button class="btn pri osend" type="submit" id="osb">Send Order by Email</button>
+                        <p class="onote" id="om" role="status" hidden></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+        </section>
+    </main>
+
+    <footer class="ft">
+        <div class="wrap ft-grid">
+            <div class="ft-brand">
+                <a class="brand" href="#home"><img class="logo-img" src="NiyoGuardlogo-icon.png" alt="" width="44" height="44" loading="lazy" /><span><b>NiyoGuard</b></span></a>
+                <p>Smart protection for coconut farms. A solar-powered IoT device that helps farmers monitor and manage Coconut Rhinoceros Beetle threats.</p>
+                <p class="ft-tag">Niyog Bantayan, Uma Ampingan.</p>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#problem">The Problem</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how">How It Works</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#product">Product Showcase</a></li>
+                    <li><button type="button" class="flink" data-open="parts">Components</button></li>
+                    <li><button type="button" class="flink" data-open="specs">Specifications</button></li>
+                    <li><a href="#order">Order</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li><a id="fEmail" href="#order" data-contact="email"></a></li>
+                    <li><a id="fPhone" href="#order" data-contact="phone"></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="wrap ft-bot">
+            <p class="copy">© <span id="yr">2026</span> NiyoGuard. All rights reserved.</p>
+            <a class="totop" href="#home">Back to top ↑</a>
+        </div>
+    </footer>
+
+    <dialog id="parts">
+        <button class="x" data-close aria-label="Close">×</button>
+        <span class="eyebrow">COMPONENTS</span>
+        <h2>Farm Monitoring Unit</h2>
+        <div class="xv"><svg id="xs" viewBox="0 0 560 790" role="img" aria-label="Exploded view of the NiyoGuard device with each component and its price"></svg></div>
+        <div class="xc">
+            <button type="button" class="btn pri sm" id="xb">Assemble</button>
+            <p class="xt">Total: <b>PHP 7,500</b></p>
+        </div>
+        <details class="xd">
+            <summary>View full list</summary>
+        <div class="pt-wrap">
+            <table class="pt">
+                <thead>
+                    <tr><th>Module / Component</th><th>Quantity</th><th>Estimated Cost</th></tr>
+                </thead>
+                <tbody>
+                        <tr><td>ESP32-S3 Development Board (Wi-Fi + Bluetooth)</td><td>1</td><td>PHP 300–500</td></tr>
+                        <tr><td>Outdoor IR Break-Beam Sensor</td><td>1–2 sets</td><td>PHP 600</td></tr>
+                        <tr><td>Ultrasonic Transducers</td><td>2–4</td><td>PHP 1,200</td></tr>
+                        <tr><td>Compatible Ultrasonic Driver Circuit</td><td>1 set</td><td>PHP 1,200</td></tr>
+                        <tr><td>Air780E 4G LTE Cat-1 SMS Module</td><td>1</td><td>PHP 750</td></tr>
+                        <tr><td>SIM Card and LTE Antenna</td><td>1 set</td><td>PHP 350</td></tr>
+                        <tr><td>30W Monocrystalline Solar Panel</td><td>1</td><td>PHP 1,500–2,400</td></tr>
+                        <tr><td>Mini MPPT Solar Charge Controller</td><td>1</td><td>PHP 635–850</td></tr>
+                        <tr><td>LiFePO₄ Battery Pack (4S3P)</td><td>12 cells</td><td>PHP 1,608</td></tr>
+                        <tr><td>4S LiFePO₄ BMS</td><td>1</td><td>PHP 413–520</td></tr>
+                        <tr><td>DC-DC Buck Converter</td><td>1</td><td>PHP 100–250</td></tr>
+                        <tr><td>Battery Voltage Monitoring Module</td><td>1</td><td>PHP 100</td></tr>
+                        <tr><td>Battery Fuse and Holder</td><td>1</td><td>PHP 50</td></tr>
+                        <tr><td>Cell Holder / Assembly Materials</td><td>1 set</td><td>PHP 120</td></tr>
+                        <tr><td>IP65 Weatherproof Enclosure</td><td>1</td><td>PHP 600</td></tr>
+                        <tr><td>PCB, Wires, Switches, and Connectors</td><td>1 set</td><td>PHP 750</td></tr>
+                        <tr><td>365 nm UV-A LED (1W) for Beetle Bait</td><td>1</td><td>PHP 150–300</td></tr>
+                        <tr><td>12V DC High-Voltage Electric Insect Killer Grid Module</td><td>1</td><td>PHP 400–700</td></tr>
+                </tbody>
+                <tfoot>
+                    <tr><td>Total</td><td></td><td>PHP 7,500</td></tr>
+                </tfoot>
+            </table>
+        </div>
+        </details>
+    </dialog>
+
+    <dialog id="specs" class="full">
+        <button class="x" data-close aria-label="Close">×</button>
+        <div class="sp-in">
+            <span class="eyebrow">TECHNICAL SPECIFICATIONS</span>
+            <h2>NiyoGuard IoT Device</h2>
+            <p style="margin: 10px 0 30px">
+                Items marked “To be confirmed” will be updated once final values are available.
+            </p>
+            <div class="sp-cols">
+                <div>
+                    <h3>Beetle Control</h3>
+                    <div class="row"><span>Target pest</span><i></i><span>Coconut Rhinoceros Beetle</span></div>
+                    <div class="row"><span>Detection</span><i></i><span>IR sensors</span></div>
+                    <div class="row"><span>Bait</span><i></i><span>365 nm UV-A LED (1W)</span></div>
+                    <div class="row"><span>Kill method</span><i></i><span>12V DC high-voltage electric insect killer grid</span></div>
+                </div>
+                <div>
+                    <h3>Leaf-Pest Deterrence</h3>
+                    <div class="row"><span>Technology</span><i></i><span>Ultrasonic</span></div>
+                    <div class="row"><span>Target pests</span><i></i><span>Worms and other leaf-eating pests</span></div>
+                    <div class="row"><span>Frequency range</span><i></i><span>To be confirmed</span></div>
+                    <div class="row"><span>Coverage area</span><i></i><span>To be confirmed</span></div>
+                </div>
+                <div>
+                    <h3>Power</h3>
+                    <div class="row"><span>Power source</span><i></i><span>Solar-powered</span></div>
+                    <div class="row"><span>Solar panel rating</span><i></i><span>To be confirmed</span></div>
+                    <div class="row"><span>Battery</span><i></i><span>Rechargeable</span></div>
+                </div>
+                <div>
+                    <h3>Alerts and Build</h3>
+                    <div class="row"><span>Alerts</span><i></i><span>Bluetooth (nearby), 4G SMS (remote)</span></div>
+                    <div class="row"><span>Offline app</span><i></i><span>Bluetooth, no internet needed</span></div>
+                    <div class="row"><span>Controller</span><i></i><span>ESP32-S3</span></div>
+                    <div class="row"><span>4G module</span><i></i><span>Air780E</span></div>
+                    <div class="row"><span>Dimensions and weight</span><i></i><span>To be confirmed</span></div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        (function() {
+            function show(t) {
+                var d = document.createElement("div");
+                d.setAttribute("role", "alert");
+                d.style.cssText =
+                    "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:14px 18px;border:1px solid #3F7A12;border-radius:14px;background:#fff;color:#1C3508;font:14px/1.5 sans-serif";
+                d.textContent = t;
+                document.body.appendChild(d);
+            }
+            addEventListener("error", function(e) {
+                show("NiyoGuard script error: " + e.message + " (" + (e.filename || "").split("/").pop() + ":" + e.lineno + ")");
+            });
+            addEventListener("load", function() {
+                if (!document.documentElement.classList.contains("js"))
+                    show("script.js did not load. Make sure script.js is in the same folder as index.html.");
+            });
+        })();
+    </script>
+
+    <!-- Small AI chat widget (bottom-right) -->
+    <button type="button" class="cw-fab" id="chFab" aria-label="Ablihi ang NiyoGuard chat" aria-expanded="false" aria-controls="chat">
+        <svg class="i-chat" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+        <svg class="i-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="chat" id="chat" role="dialog" aria-label="NiyoGuard" hidden>
+        <div class="chh">
+            <span class="avw"><img class="ava" src="NiyoGuardlogo-icon.png" alt="" aria-hidden="true" /><i class="dot" aria-hidden="true"></i></span>
+            <div><b>NiyoGuard</b><small>Mga tubag bahin sa peste sa lubi</small></div>
+            <div class="cha">
+                <button type="button" id="chNew" aria-label="Sugdi pag-usab" title="Sugdi pag-usab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+                <button type="button" id="chClose" aria-label="Isira ang chat" title="Isira"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+            </div>
+        </div>
+        <div class="chm" id="chMsgs" role="log" aria-live="polite"></div>
+        <div class="chq" id="chSug" aria-label="Mga sugyot nga pangutana"></div>
+        <form class="chi" id="chForm" autocomplete="off">
+            <textarea id="chIn" rows="1" maxlength="1000" placeholder="Isulat ang imong pangutana…" aria-label="Imong pangutana"></textarea>
+            <button type="submit" class="ib send" id="chSend" aria-label="Ipadala"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script src="chat.js" defer></script>
+</body>
+
+</html>
