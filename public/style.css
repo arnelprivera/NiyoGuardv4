@@ -2415,13 +2415,7 @@ dialog {
 .olist li {
     position: relative;
     padding-left: 24px;
-    color: var(--muted);
     line-height: 1.45;
-}
-
-.olist li b {
-    display: block;
-    color: var(--dark);
 }
 
 .olist li::before {
