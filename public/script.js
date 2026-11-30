@@ -141,18 +141,6 @@ function scene(f) {
 }
 const rs = $("#reveal"),
     rt = $("#rtop");
-const rsl = $$("#rsteps li"),
-    rfill = $("#rfill"),
-    rcut = [0.3, 0.55, 0.8],
-    rcur = $("#rcur");
-/* Minimize / expand the step bar so the beetle scene stays visible */
-const rsteps = $("#rsteps"),
-    rmin = $("#rmin");
-rmin.addEventListener("click", () => {
-    const min = rsteps.classList.toggle("min");
-    rmin.setAttribute("aria-expanded", !min);
-    rmin.setAttribute("aria-label", min ? "Show the steps" : "Minimize the steps");
-});
 $$(".svgw").forEach((w, i) => (w.innerHTML = scene(i)));
 let rq = false,
     nar = false;
@@ -171,12 +159,6 @@ function rp() {
         d = r.height - innerHeight,
         p = reduce || d <= 0 ? 1 : Math.min(1, Math.max(0, -r.top / d));
     rt.style.clipPath = `circle(${p * 150}% at 50% 50%)`;
-    rfill.style.transform = `scaleX(${p})`;
-    rsl.forEach((li, i) => li.classList.toggle("on", p >= rcut[i]));
-    /* minimized pill shows the latest reached step */
-    const reached = rsl.filter((li) => li.classList.contains("on")).pop() || rsl[0];
-    const cur = reached.querySelector("b").textContent + " · " + reached.querySelector("span").textContent;
-    if (rcur.textContent !== cur) rcur.textContent = cur;
     $$(".svgw").forEach((w) => (w.style.transform = `scale(${1 + 0.15 * p})`));
     const rt2 = $("#rtop .pest");
     if (rt2) {
