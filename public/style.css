@@ -2412,9 +2412,15 @@ dialog {
     font-size: 0.9rem;
 }
 
+.olist li {
+    position: relative;
+    padding-left: 24px;
+}
+
 .olist li::before {
     content: "✓";
-    margin-right: 8px;
+    position: absolute;
+    left: 0;
     color: var(--green);
     font-weight: 800;
 }
