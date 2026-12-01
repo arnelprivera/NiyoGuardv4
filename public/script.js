@@ -180,15 +180,7 @@ function fit() {
    4) it drops, eliminated. */
 const pestEl = $("#rtop .pest"),
     sparkEl = $("#rtop .spark"),
-    goneEl = $("#rtop .gone"),
-    rcap = $("#rcap");
-const CAPS = [
-    "The UV light attracts the coconut beetle.",
-    "The beetle flies toward the UV light.",
-    "It touches the electric grid around the light and gets zapped.",
-    "The beetle is eliminated. The palm stays protected.",
-];
-let capIdx = -1;
+    goneEl = $("#rtop .gone");
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 function beetle(p) {
     if (!pestEl) return;
@@ -203,7 +195,7 @@ function beetle(p) {
         cy = 330,
         x2 = 455,
         y2 = 424;
-    let x, y, rot, op = 1, step;
+    let x, y, rot, op = 1;
     if (p < b) {
         /* hovering, then flying along a curve toward the lamp with a gentle wobble */
         const t = clamp01((p - a) / (b - a)),
@@ -213,13 +205,11 @@ function beetle(p) {
         const dx = 2 * u * (cx - x0) + 2 * t * (x2 - cx),
             dy = 2 * u * (cy - y0) + 2 * t * (y2 - cy);
         rot = (Math.atan2(dy, dx) * 180) / Math.PI * 0.6;
-        step = p < a ? 0 : 1;
     } else if (p < c) {
         /* on the grid: small shake while the spark shows */
         x = x2 + Math.sin(p * 900) * 1.5;
         y = y2;
         rot = 0;
-        step = 2;
     } else {
         /* eliminated: tips over and drops below the trap */
         const t = clamp01((p - c) / (e - c));
@@ -227,7 +217,6 @@ function beetle(p) {
         y = y2 + t * t * 76;
         rot = 170 * t;
         op = 1 - 0.45 * t;
-        step = 3;
     }
     pestEl.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg)`;
     pestEl.style.opacity = op;
@@ -235,10 +224,6 @@ function beetle(p) {
     pestEl.classList.toggle("dead", p >= c);
     sparkEl.style.opacity = p >= b && p < c + 0.02 ? 1 : 0;
     goneEl.style.opacity = clamp01((p - c) / 0.08);
-    if (step !== capIdx) {
-        capIdx = step;
-        rcap.innerHTML = "<b>" + (step + 1) + "</b>" + CAPS[step];
-    }
 }
 
 function rp() {

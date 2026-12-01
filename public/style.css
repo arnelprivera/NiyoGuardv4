@@ -5249,35 +5249,6 @@ footer.ft {
 /* =====================================================================
    PROTECTION SCENE: UV lure -> electric grid -> beetle eliminated
    ===================================================================== */
-.rcap {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin: 16px auto 0;
-    padding: 8px 16px 8px 8px;
-    border: 1px solid var(--line);
-    border-radius: 99px;
-    background: rgba(255, 255, 255, 0.9);
-    color: var(--dark);
-    font-size: clamp(0.85rem, 0.4vw + 0.78rem, 1rem);
-    font-weight: 600;
-    text-align: left;
-    box-shadow: 0 6px 18px rgba(47, 90, 12, 0.1);
-    animation: hwIn 0.35s ease both;
-}
-
-.rcap b {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: #8a3dff;
-    color: #fff;
-    font: 800 0.8rem var(--head);
-}
-
 .pest {
     transition: opacity 0.2s;
 }
@@ -5364,8 +5335,3 @@ footer.ft {
     object-fit: cover;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .rcap {
-        animation: none;
-    }
-}
