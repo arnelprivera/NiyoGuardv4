@@ -5335,3 +5335,45 @@ footer.ft {
     object-fit: cover;
 }
 
+
+
+/* =====================================================================
+   MOBILE ZOOM FIX
+   Root cause: reveal animations started some elements 46px to the right
+   (.rv-r) before they scrolled into view. They stuck out past the screen,
+   so mobile browsers laid the page out wider and zoomed out, then zoomed
+   back in as the elements settled while scrolling.
+   ===================================================================== */
+/* 1) Nothing inside a section may widen the page. `clip` (unlike `hidden`)
+      does not create a scroll container, so the sticky scroll scene still works. */
+html,
+body {
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+main > section,
+footer {
+    overflow-x: clip;
+}
+
+/* 2) On phones and tablets, side-sliding reveals slide up instead */
+@media (max-width: 980px) {
+    .js .rv.rv-l,
+    .js .rv.rv-r {
+        transform: translateY(24px);
+    }
+    .js .rv.rv-l.in,
+    .js .rv.rv-r.in {
+        transform: none;
+    }
+}
+
+/* 3) iOS zooms in on focus when a field's text is under 16px */
+@media (max-width: 980px) {
+    .of input,
+    .of textarea,
+    #chat .chi textarea {
+        font-size: 16px;
+    }
+}
