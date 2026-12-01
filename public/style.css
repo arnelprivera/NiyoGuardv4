@@ -5244,3 +5244,128 @@ footer.ft {
         display: none;
     }
 }
+
+
+/* =====================================================================
+   PROTECTION SCENE: UV lure -> electric grid -> beetle eliminated
+   ===================================================================== */
+.rcap {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px auto 0;
+    padding: 8px 16px 8px 8px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--dark);
+    font-size: clamp(0.85rem, 0.4vw + 0.78rem, 1rem);
+    font-weight: 600;
+    text-align: left;
+    box-shadow: 0 6px 18px rgba(47, 90, 12, 0.1);
+    animation: hwIn 0.35s ease both;
+}
+
+.rcap b {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #8a3dff;
+    color: #fff;
+    font: 800 0.8rem var(--head);
+}
+
+.pest {
+    transition: opacity 0.2s;
+}
+
+.pest .wings {
+    opacity: 0;
+}
+
+.pest.fly .wings {
+    opacity: 1;
+}
+
+.pest.fly .wing {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: flap 0.12s ease-in-out infinite alternate;
+}
+
+.pest.fly .wing.w2 {
+    animation-delay: 0.06s;
+}
+
+.pest.dead {
+    filter: grayscale(0.8);
+}
+
+@keyframes flap {
+    to {
+        transform: scaleY(0.25);
+    }
+}
+
+.uvglow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: uvPulse 2.4s ease-in-out infinite;
+}
+
+.uvlamp {
+    filter: drop-shadow(0 0 6px #9b5cff);
+}
+
+@keyframes uvPulse {
+    50% {
+        opacity: 0.65;
+        transform: scale(0.92);
+    }
+}
+
+.spark {
+    opacity: 0;
+    transition: opacity 0.12s;
+}
+
+.spark path,
+.spark circle {
+    animation: zap 0.18s steps(2) infinite;
+}
+
+.spark path:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+.spark path:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+@keyframes zap {
+    50% {
+        opacity: 0.25;
+    }
+}
+
+.gone {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* video fallback when a file cannot load */
+.vfail {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rcap {
+        animation: none;
+    }
+}

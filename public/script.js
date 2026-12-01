@@ -60,14 +60,28 @@ const ro = new IntersectionObserver(
     }), { rootMargin: "0px 0px -100px 0px" },
 );
 $$(".rv").forEach((el) => ro.observe(el));
-/* ===== Product videos: pause when off-screen or if reduced motion is on ===== */
+/* ===== Videos: autoplay (muted, inline, looping) while visible; pause when off-screen so
+   heavy videos never all play at once. With reduced motion they still play, but show controls. ===== */
 $$("video").forEach((v) => {
-    if (reduce) {
-        v.pause();
-        v.removeAttribute("autoplay");
-        v.controls = true;
-        return;
-    }
+    v.muted = true;
+    v.playsInline = true;
+    v.loop = true;
+    v.autoplay = true;
+    if (reduce) v.controls = true;
+    /* Fallback: if the video file cannot load, show its poster image instead */
+    const fail = () => {
+        if (!v.poster || !v.isConnected) return;
+        const img = document.createElement("img");
+        img.src = v.poster;
+        img.alt = v.getAttribute("aria-label") || "";
+        img.className = "vfail";
+        img.hidden = v.hidden;
+        if (v.id) img.dataset.for = v.id;
+        v.replaceWith(img);
+    };
+    v.addEventListener("error", fail);
+    const src = v.querySelector("source");
+    if (src) src.addEventListener("error", fail);
     new IntersectionObserver((es) =>
         es.forEach((e) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause())), { threshold: 0.2 },
     ).observe(v);
@@ -108,21 +122,28 @@ function scene(f) {
             nut(6 * k - 9 * k, y + 12 * k, 6 * k) +
             nut(6 * k + 8 * k, y + 14 * k, 6 * k) +
             nut(6 * k, y + 22 * k, 6 * k);
-        if (focal) {
-            g +=
-                `<rect x="${mx - 9}" y="${my - 16}" width="18" height="32" rx="5" ${f ? 'fill="#fff" stroke="#3F7A12" stroke-width="2"' : ol}/>` +
-                (f ?
-                    `<circle cx="${mx}" cy="${my - 6}" r="3.5" fill="#9BD62A"/>` + [0, 1, 2]
-                    .map(
-                        (i) =>
-                        `<circle class="wave" style="animation-delay:${i}s" cx="${mx}" cy="${my}" r="34" fill="none" stroke="#9BD62A" stroke-width="2"/>`,
-                    )
-                    .join("") :
-                    "");
-        }
         return g + "</g>";
     };
-    const pest = `<g class="pest" style="transform:translate(380px,492px)"><g transform="scale(1.4)" ${f ? 'fill="#5a3a22" stroke="#fff" stroke-width="1.6"' : ol}><ellipse cx="0" cy="-10" rx="22" ry="11"/><ellipse cx="24" cy="-9" rx="8" ry="7"/><path d="M27 -14Q34 -18 38 -27Q41 -17 33 -9Z"/><circle cx="28" cy="-11" r="1.6"/><path d="M-16 -12Q0 -20 16 -12M-10 -1L-14 7M0 0L0 8M10 -1L14 7" fill="none"/></g></g>`;
+    /* NiyoGuard unit on the main palm: enclosure, UV-A lamp, and the electric grid in front of the lamp */
+    const bars = [495, 501, 507, 513, 519, 525]
+        .map((x) => `<line x1="${x}" y1="384" x2="${x}" y2="420"/>`)
+        .join("");
+    const trap = f ?
+        `<g transform="translate(510 370) scale(1.5) translate(-510 -370)"><defs><radialGradient id="uvGlow"><stop offset="0" stop-color="#b57bff" stop-opacity=".75"/><stop offset=".35" stop-color="#9b5cff" stop-opacity=".28"/><stop offset="1" stop-color="#9b5cff" stop-opacity="0"/></radialGradient></defs>` +
+        `<circle class="uvglow" cx="510" cy="402" r="90" fill="url(#uvGlow)"/>` +
+        `<path d="M486 334h48M486 374h48" stroke="#9aa39a" stroke-width="4"/>` +
+        `<rect x="484" y="306" width="52" height="11" rx="2" fill="#2e5fb0" stroke="#dfe7f3" stroke-width="2"/>` +
+        `<rect x="488" y="320" width="44" height="58" rx="7" fill="#fff" stroke="#3F7A12" stroke-width="2"/>` +
+        `<circle cx="510" cy="366" r="3" fill="#8fd11e"/>` +
+        `<circle class="uvlamp" cx="510" cy="402" r="10" fill="#c9a6ff" stroke="#8a3dff" stroke-width="2"/><circle cx="510" cy="402" r="4" fill="#f6efff"/>` +
+        `<rect x="489" y="382" width="42" height="40" rx="6" fill="none" stroke="#b8901c" stroke-width="3"/>` +
+        `<g stroke="#d4a72c" stroke-width="2">${bars}<line x1="489" y1="396" x2="531" y2="396"/><line x1="489" y1="408" x2="531" y2="408"/></g>` +
+        `<g class="spark" stroke="#ffd84a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M484 392l-8-6 6-2-9-8"/><path d="M482 404l-12 2 4 4-11 4"/><path d="M486 414l-6 10 5 0-4 10"/><circle cx="486" cy="402" r="9" stroke="#fff4b0" stroke-width="2"/></g>` +
+        `<g class="gone"><circle cx="543" cy="437" r="6" fill="#3F7A12"/><path d="M540 437l2 2 4-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><text x="553" y="441" font-size="11" font-weight="700" fill="#2f5a0c" font-family="Manrope, sans-serif">Beetle eliminated</text></g></g>` :
+        `<g transform="translate(510 370) scale(1.5) translate(-510 -370)"><rect x="488" y="320" width="44" height="58" rx="7" ${ol}/><rect x="489" y="382" width="42" height="40" rx="6" ${ol}/></g>`;
+    const pest = `<g class="pest" style="transform:translate(140px,170px)"><g transform="scale(.85)" ${f ? 'fill="#5a3a22" stroke="#fff" stroke-width="1.6"' : ol}>` +
+        (f ? `<g class="wings" fill="rgba(255,255,255,.7)" stroke="rgba(90,58,34,.5)" stroke-width="1"><ellipse class="wing" cx="-2" cy="-23" rx="17" ry="6"/><ellipse class="wing w2" cx="4" cy="-24" rx="15" ry="5"/></g>` : "") +
+        `<ellipse cx="0" cy="-10" rx="22" ry="11"/><ellipse cx="24" cy="-9" rx="8" ry="7"/><path d="M27 -14Q34 -18 38 -27Q41 -17 33 -9Z"/><circle cx="28" cy="-11" r="1.6"/><path d="M-16 -12Q0 -20 16 -12M-10 -1L-14 7M0 0L0 8M10 -1L14 7" fill="none"/></g></g>`;
     return (
         `<svg viewBox="-300 0 1600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-300 530Q-100 520 0 520Q250 470 500 510T1000 500Q1150 495 1300 505V560H-300Z" ${f ? 'fill="#2F5A0C" stroke="#7AB51D"' : ol}/>` + [
             [130, 250, 1],
@@ -135,6 +156,7 @@ function scene(f) {
         .map((a) => palm(...a))
         .join("") +
         palm(500, 300, 1.15, true) +
+        trap +
         pest +
         "</svg>"
     );
@@ -153,6 +175,72 @@ function fit() {
     });
 }
 
+/* Protection story, driven by scroll progress p (0..1):
+   1) the UV light attracts the beetle, 2) it flies to the light, 3) it touches the electric grid (spark),
+   4) it drops, eliminated. */
+const pestEl = $("#rtop .pest"),
+    sparkEl = $("#rtop .spark"),
+    goneEl = $("#rtop .gone"),
+    rcap = $("#rcap");
+const CAPS = [
+    "The UV light attracts the coconut beetle.",
+    "The beetle flies toward the UV light.",
+    "It touches the electric grid around the light and gets zapped.",
+    "The beetle is eliminated. The palm stays protected.",
+];
+let capIdx = -1;
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+function beetle(p) {
+    if (!pestEl) return;
+    /* narrow screens reveal the scene later, so the story starts later */
+    const a = nar ? 0.3 : 0.14,
+        b = nar ? 0.68 : 0.62,
+        c = b + 0.1,
+        e = c + 0.14;
+    const x0 = nar ? 150 : -20,
+        y0 = 170,
+        cx = 300,
+        cy = 330,
+        x2 = 455,
+        y2 = 424;
+    let x, y, rot, op = 1, step;
+    if (p < b) {
+        /* hovering, then flying along a curve toward the lamp with a gentle wobble */
+        const t = clamp01((p - a) / (b - a)),
+            u = 1 - t;
+        x = u * u * x0 + 2 * u * t * cx + t * t * x2;
+        y = u * u * y0 + 2 * u * t * cy + t * t * y2 + Math.sin(t * Math.PI * 7) * 9 * u;
+        const dx = 2 * u * (cx - x0) + 2 * t * (x2 - cx),
+            dy = 2 * u * (cy - y0) + 2 * t * (y2 - cy);
+        rot = (Math.atan2(dy, dx) * 180) / Math.PI * 0.6;
+        step = p < a ? 0 : 1;
+    } else if (p < c) {
+        /* on the grid: small shake while the spark shows */
+        x = x2 + Math.sin(p * 900) * 1.5;
+        y = y2;
+        rot = 0;
+        step = 2;
+    } else {
+        /* eliminated: tips over and drops below the trap */
+        const t = clamp01((p - c) / (e - c));
+        x = x2 - 6 * t;
+        y = y2 + t * t * 76;
+        rot = 170 * t;
+        op = 1 - 0.45 * t;
+        step = 3;
+    }
+    pestEl.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg)`;
+    pestEl.style.opacity = op;
+    pestEl.classList.toggle("fly", p < b);
+    pestEl.classList.toggle("dead", p >= c);
+    sparkEl.style.opacity = p >= b && p < c + 0.02 ? 1 : 0;
+    goneEl.style.opacity = clamp01((p - c) / 0.08);
+    if (step !== capIdx) {
+        capIdx = step;
+        rcap.innerHTML = "<b>" + (step + 1) + "</b>" + CAPS[step];
+    }
+}
+
 function rp() {
     rq = false;
     const r = rs.getBoundingClientRect(),
@@ -160,19 +248,9 @@ function rp() {
         p = reduce || d <= 0 ? 1 : Math.min(1, Math.max(0, -r.top / d));
     rt.style.clipPath = `circle(${p * 150}% at 50% 50%)`;
     $$(".svgw").forEach((w) => (w.style.transform = `scale(${1 + 0.15 * p})`));
-    const rt2 = $("#rtop .pest");
-    if (rt2) {
-        /* Narrow screens reveal the bottom of the scene later, so the beetle starts moving later and covers less ground */
-        const p0 = nar ? 0.4 : 0.1,
-            fl = p > p0,
-            x = 380 - Math.max(0, p - p0) * (nar ? 930 : 900),
-            gy =
-            492 +
-            (x < 380 ? (380 - x) * 0.06 : 0) +
-            (fl ? Math.sin(p * 80) * 3 : 0);
-        rt2.style.transform = `translate(${x}px,${gy}px) scale(${fl ? -1 : 1},1)`;
-    }
+    beetle(p);
 }
+
 addEventListener(
     "scroll",
     () => {
@@ -552,8 +630,7 @@ $$(".pth").forEach((b) =>
                     pvVid.poster = b.dataset.poster;
                     pvVid.src = b.dataset.src;
                 }
-                if (reduce) pvVid.controls = true;
-                else pvVid.play().catch(() => {});
+                pvVid.play().catch(() => {});
             } else pvVid.pause();
             pview.classList.remove("fade");
         }, reduce ? 0 : 180);

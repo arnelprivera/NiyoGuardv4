@@ -90,7 +90,7 @@
                 </div>
                 <div class="show rv">
                     <div class="vid">
-                        <video id="heroVid" src="niyoguard-video.mp4" poster="niyoguard-video-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="NiyoGuard device mounted on a coconut tree"></video>
+                        <video id="heroVid" poster="niyoguard-video-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="NiyoGuard device mounted on a coconut tree"><source src="niyoguard-video.mp4" type="video/mp4" /></video>
                         <button type="button" class="vc" data-open="parts">View components</button>
                     </div>
                     <div class="info">
@@ -190,6 +190,7 @@
                     <div class="rtx">
                         <span class="eyebrow">THE PROTECTION</span>
                         <h2>Build the <span class="grad">Protection</span></h2>
+                        <p class="rcap" id="rcap" aria-live="polite"><b>1</b>The UV light attracts the coconut beetle.</p>
                     </div>
                 </div>
             </div>
@@ -237,7 +238,7 @@
                     </div>
                 </div>
                 <div class="visual vv rv">
-                    <video id="aboutVid" src="niyoguard-3d-360.mp4" poster="niyoguard-3d-360-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="360 degree view of the NiyoGuard IoT device"></video>
+                    <video id="aboutVid" poster="niyoguard-3d-360-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="360 degree view of the NiyoGuard IoT device"><source src="niyoguard-3d-360.mp4" type="video/mp4" /></video>
                     <span class="vv-tag">360° device view</span>
                 </div>
             </div>
@@ -286,7 +287,7 @@
                     </article>
                     <article class="fcard rv">
                         <span class="fc-ic"><svg class="ico"><use href="#i-ai" /></svg></span>
-                        <h3>AI-Assisted Monitoring <span class="tag plan">Planned</span></h3>
+                        <h3>AI-Assisted Monitoring</h3>
                         <p>AI-assisted analysis of pest activity is in development and is not yet part of the device.</p>
                     </article>
                     <a class="fcard fcta rv" href="#how">
@@ -421,7 +422,7 @@
                     <div class="pstage rv">
                         <figure class="pview" id="pview">
                             <img id="pvImg" src="NiyoGuarddevice.jpg" alt="NiyoGuard IoT Device with solar panel, antenna, enclosure, ultrasonic emitters and IR sensor" width="1137" height="832" loading="lazy" decoding="async" />
-                            <video id="pvVid" muted loop playsinline preload="none" hidden aria-label="NiyoGuard device video"></video>
+                            <video id="pvVid" autoplay muted loop playsinline preload="none" hidden aria-label="NiyoGuard device video"></video>
                             <div class="hots" id="hots">
                                 <button type="button" class="hs" style="--x:49%;--y:20%" data-part="0" aria-label="Solar panel">1</button>
                                 <button type="button" class="hs" style="--x:67%;--y:14%" data-part="1" aria-label="LTE antenna">2</button>
