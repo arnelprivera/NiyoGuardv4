@@ -628,7 +628,6 @@ $$('[data-contact="email"]').forEach((el) => (el.textContent = ORDER_EMAIL));
 $$('[data-contact="phone"]').forEach((el) => (el.textContent = phonePretty));
 $("#fEmail").href = "mailto:" + ORDER_EMAIL;
 $("#fPhone").href = "sms:" + ORDER_PHONE;
-$("#yr").textContent = new Date().getFullYear();
 
 /* =====================================================================
    Interactive animations for every section
